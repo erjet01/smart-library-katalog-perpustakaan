@@ -1,0 +1,307 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #1d4ed8;       
+    --primary-hover: #1e40af;
+    --sidebar-bg: #ffffff;
+    --main-bg: #f4f7fe;       
+    --card-bg: #ffffff;
+    --text-dark: #0f172a;
+    --text-gray: #64748b;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body.page-shell {
+    background-color: var(--main-bg);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    color: var(--text-dark);
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 250px;
+    background: var(--sidebar-bg);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.02);
+    z-index: 10;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 10px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border-radius: var(--radius-md);
+    color: var(--text-gray);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.menu-item.active {
+    color: var(--primary);
+    background: #eff6ff;
+}
+
+.menu-item:hover:not(.active) {
+    background: #f8fafc;
+    color: var(--text-dark);
+}
+
+.sidebar-footer { margin-top: auto; }
+.logout-link { color: #ef4444; }
+.logout-link:hover { background: #fef2f2 !important; }
+
+/* Notifikasi Badge */
+.notif-badge {
+    background: #ef4444;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* --- KONTEN UTAMA --- */
+.panel-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    background: var(--main-bg);
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.panel-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.panel-subtitle {
+    color: var(--text-gray);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Input Pencarian Admin */
+.search-container {
+    background: var(--card-bg);
+    padding: 12px 20px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    width: 300px;
+    box-shadow: var(--shadow-card);
+}
+
+.search-container input {
+    border: none;
+    outline: none;
+    width: 100%;
+    margin-left: 10px;
+    font-size: 14px;
+    background: transparent;
+}
+
+/* --- TABEL ADMIN --- */
+.table-container {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-card);
+    overflow-x: auto;
+}
+
+.table-basic {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-basic th, .table-basic td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.table-basic th {
+    color: var(--text-gray);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.table-basic tbody tr { transition: background 0.2s; }
+.table-basic tbody tr:hover { background: #f8fafc; }
+
+/* --- FORM TAMBAH BUKU --- */
+.form-container {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-card);
+    max-width: 600px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius-md);
+    outline: none;
+    font-size: 14px;
+    background: #f8fafc;
+    transition: 0.3s ease;
+    color: var(--text-dark);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    background: var(--card-bg);
+    box-shadow: 0 0 0 3px #eff6ff;
+}
+
+.btn-simpan {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-simpan:hover { background: var(--primary-hover); }
+
+.btn-batal {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: var(--text-gray);
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.btn-batal:hover { color: var(--primary); }
+
+/* --- TABS NAVIGATION --- */
+.tab-nav {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+.tab-btn {
+    padding: 8px 18px;
+    border-radius: 99px;
+    background: var(--card-bg);
+    border: 1px solid #e2e8f0;
+    color: var(--text-gray);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.tab-btn.active, .tab-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* --- BADGE AKSI & STATUS --- */
+.badge {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.badge-hapus { background: #fee2e2; color: #dc2626; }
+.badge-hapus:hover { background: #fca5a5; }
+
+.badge-setuju { background: #dcfce7; color: #166534; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 600; }
+.badge-setuju:hover { background: #bbf7d0; }
+
+.badge-tolak { background: #fee2e2; color: #dc2626; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 600; }
+.badge-tolak:hover { background: #fca5a5; }
+
+.badge-bukti { background: #e0e7ff; color: #3730a3; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 600; }
+.badge-bukti:hover { background: #c7d2fe; }
+
+.badge-warning { background: #fef9c3; color: #a16207; padding: 6px 12px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 600; }
+.badge-warning:hover { background: #fef08a; }
+
+.stok-habis { color: #dc2626; font-weight: 700; }
+.stok-ok { color: #166534; font-weight: 700; }
+
+/* Status Labels Custom */
+.status-pending, .status-Menunggu { background: #fef9c3; color: #a16207; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; display: inline-block; }
+.status-aktif { background: #dcfce7; color: #166534; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; display: inline-block; }
+.status-ditolak, .status-Ditolak { background: #fee2e2; color: #991b1b; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; display: inline-block; }
+.status-Dipinjam { background: #e0e7ff; color: #3730a3; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; display: inline-block; }
+.status-Dikembalikan { background: #f1f5f9; color: #475569; padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; display: inline-block; }
